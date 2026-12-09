@@ -11,6 +11,13 @@ class Disk
     private string $default_disk;
 
     /**
+     * Filesystem instances, keyed by disk name.
+     *
+     * @var array<string, Filesystem>
+     */
+    private array $disks = [];
+
+    /**
      * Disk constructor.
      *
      * @param string $name (Name of disk)
@@ -22,17 +29,15 @@ class Disk
         $this->default_disk = $name;
     }
 
-    private array $disks = []; // Filesystem instances
-
     /**
      * Return array of disk names.
      *
-     * @return array
+     * @return list<string>
      */
-
     public function getNames(): array
     {
-        return array_keys($this->disks);
+        // PHP casts numeric-string array keys to integers
+        return array_map('strval', array_keys($this->disks));
     }
 
     /**
@@ -40,7 +45,6 @@ class Disk
      *
      * @return string
      */
-
     public function getDefaultName(): string
     {
         return $this->default_disk;
@@ -55,7 +59,6 @@ class Disk
      * @param Filesystem $filesystem
      * @return self
      */
-
     public function add(string $name, Filesystem $filesystem): self
     {
         $this->disks[$name] = $filesystem;
@@ -68,10 +71,9 @@ class Disk
      * @param string $disk
      * @return bool
      */
-
     public function exists(string $disk): bool
     {
-        return in_array($disk, $this->getNames());
+        return isset($this->disks[$disk]);
     }
 
     /**
@@ -81,11 +83,10 @@ class Disk
      * @return Filesystem
      * @throws DiskNotFoundException
      */
-
     public function get(string $disk = ''): Filesystem
     {
 
-        if ($disk == '') {
+        if ($disk === '') {
             $disk = $this->getDefaultName();
         }
 
