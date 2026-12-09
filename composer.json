@@ -2,7 +2,7 @@
   "name": "bayfrontmedia/multi-filesystem",
   "description": "An easy-to-use library used to manage multiple Flysystem adapters from a single class.",
   "homepage": "https://github.com/bayfrontmedia/multi-filesystem",
-  "license" : "MIT",
+  "license": "MIT",
   "type": "library",
   "keywords": [
     "php",
@@ -28,12 +28,22 @@
     "php": "^8.0",
     "league/flysystem": "^3.16"
   },
-  "require-dev": {
-    "league/flysystem-aws-s3-v3": "^3.29"
-  },
   "autoload": {
     "psr-4": {
       "Bayfront\\MultiFilesystem\\": "src/"
     }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Bayfront\\MultiFilesystem\\Tests\\": "tests/"
+    }
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^9.6"
+  },
+  "scripts": {
+    "analyse": "phpstan analyse",
+    "test": "phpunit"
   }
 }

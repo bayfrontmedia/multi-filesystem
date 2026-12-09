@@ -6,6 +6,7 @@ An easy-to-use library used to manage multiple [Flysystem](https://flysystem.the
 - [Author](#author)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Tests](#tests)
 - [Usage](#usage)
 
 ## License
@@ -21,21 +22,32 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Requirements
 
-* PHP `^8.0` (Tested up to `8.4`)
+- PHP `^8.0` (Tested up to `8.5`)
 
 ## Installation
 
-```
+```shell
 composer require bayfrontmedia/multi-filesystem
+```
+
+## Tests
+
+```shell
+composer install
+composer test
+composer analyse
 ```
 
 ## Usage
 
-**NOTE:** All exceptions thrown by Multi-Filesystem extend `Bayfront\MultiFilesytstem\Exceptions\MultiFilesystemException`, so you can choose to catch exceptions as narrowly or broadly as you like.
+**NOTE:** All exceptions thrown by Multi-Filesystem extend `Bayfront\MultiFilesystem\Exceptions\MultiFilesystemException`, 
+so you can choose to catch exceptions as narrowly or broadly as you like.
 
-A disk name and a `League\Flysystem\Filesystem` instance must be passed to the constructor, and will automatically be set as the default disk.
+A disk name and a `League\Flysystem\Filesystem` instance must be passed to the constructor, 
+and will automatically be set as the default disk.
 
-To aid in consistency when referencing disks, the `Bayfront\MultiFilesystem\DiskName` class contains constants for each of the supported Flysystem adapters.
+To aid in consistency when referencing disks, the `Bayfront\MultiFilesystem\DiskName` class contains constants 
+for each of the supported Flysystem adapters.
 
 **Example:**
 
@@ -124,8 +136,8 @@ $s3_client = new S3Client([ // Example connecting to Linode object storage
     'endpoint' => 'https://us-southeast-1.linodeobjects.com',
     'credentials' =>
         [
-            'key' => 'LINODE_ACCESS_KEY',
-            'secret' => 'LINODE_SECRET_KEY',
+            'key' => getenv('LINODE_ACCESS_KEY'),
+            'secret' => getenv('LINODE_SECRET_KEY'),
         ],
 ]);
 
@@ -156,8 +168,10 @@ Does disk name exist?
 
 **Example:**
 
-```
-if ($disk->exists('local')) {
+```php
+use Bayfront\MultiFilesystem\DiskName;
+
+if ($disk->exists(DiskName::LOCAL)) {
     // Do something
 }
 ```
@@ -184,10 +198,13 @@ Returns `League\Flysystem\Filesystem` instance for a given disk.
 
 **Example:**
 
-```
+```php
+use Bayfront\MultiFilesystem\DiskName;
+use Bayfront\MultiFilesystem\Exceptions\DiskNotFoundException;
+
 try {
 
-    $local_disk = $disk->get('local');
+    $local_disk = $disk->get(DiskName::LOCAL);
 
 } catch (DiskNotFoundException $e) {
     die($e->getMessage());
